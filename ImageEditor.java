@@ -1,4 +1,5 @@
 import java.awt.Color;
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
 import java.io.File;
@@ -8,6 +9,21 @@ import javax.imageio.ImageIO;
 
 public class ImageEditor {
 
+private static void saveImage(BufferedImage image, String savename) throws Exception {
+    BufferedImage outputImage = image;
+
+    // If the image has transparency (e.g., PNG), convert it to RGB so JPG doesn't fail
+    if (image.getColorModel().hasAlpha()) {
+        outputImage = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = outputImage.createGraphics();
+        g.drawImage(image, 0, 0, Color.WHITE, null); // Replaces transparency with white
+        g.dispose();
+    }
+
+    String name = savename + ".jpg";
+    ImageIO.write(outputImage, "jpg", new File(PATH + name));
+    System.out.println("Image saved as " + name);
+}
   
     private static BufferedImage Transpose(BufferedImage image) throws Exception {
         int height = image.getHeight();
@@ -94,9 +110,7 @@ public class ImageEditor {
 
             }
         }
-        String name = savename+".jpg";
-        ImageIO.write(image, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(image, savename);
 
     }
 
@@ -120,9 +134,7 @@ public class ImageEditor {
             }
         }
 
-        String name = savename +"-"+  Math.min(255, Math.max(0, value))  + ".jpg";
-        ImageIO.write(image, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(image, savename);
     }
 
     public static void InvertColor(BufferedImage image,String savename) throws Exception {
@@ -143,32 +155,24 @@ public class ImageEditor {
             }
         }
 
-        String name = savename+".jpg";
-        ImageIO.write(image, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(image, savename);
     }
 
     public static void Rotate90Cw(BufferedImage image,String savename) throws Exception {
 
         BufferedImage transpose = RowSwapper(Transpose(image));
-        String name = savename+".jpg";
-        ImageIO.write(transpose, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(transpose, savename);
 
     }
 
     public static void Rotate90awc(BufferedImage image,String savename) throws Exception {
         BufferedImage transpose = Transpose(RowSwapper(image));
-        String name = savename+".jpg";
-        ImageIO.write(transpose, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(transpose, savename);
     }
 
     public static void Rotate180(BufferedImage image,String savename) throws Exception {
         BufferedImage transpose = RowSwapper(ColSwapper(image));
-        String name = savename+".jpg";
-        ImageIO.write(transpose, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(transpose, savename);
 
     }
 
@@ -191,9 +195,7 @@ public class ImageEditor {
             left++;
             right--;
         }
-        String name = savename+".jpg";
-        ImageIO.write(image, "jpg",new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(image, savename);
     }
 
     public static void FlipX(BufferedImage image,String savename) throws Exception {
@@ -214,9 +216,7 @@ public class ImageEditor {
             left++;
             right--;
         }
-        String name = savename+".jpg";
-        ImageIO.write(image, "jpg",new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(image, savename);
     }
 
     public static void Blur(BufferedImage image,String savename) throws Exception {
@@ -240,7 +240,7 @@ public class ImageEditor {
                     int nx = x + dx;
                     int ny = y + dy;
 
-                    // Stay within image borders
+                    
                     if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
                         Color pixColor = new Color(image.getRGB(nx, ny));
                         sumR += pixColor.getRed();
@@ -256,9 +256,7 @@ public class ImageEditor {
         }
     }
 
-    String name = savename +".jpg";
-    ImageIO.write(blurred, "jpg", new File(PATH+name));
-    System.out.println("Image saved as " + name);
+    saveImage(image, savename);
     }
 
 
@@ -277,9 +275,7 @@ public class ImageEditor {
                     image.setRGB(j,i,new Color(pixel.getRed(),0,0).getRGB()); 
                 }
             }
-        String name = savename+".jpg";
-        ImageIO.write(image, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+        saveImage(image, savename);
     }
     public static  void WarmFilter(BufferedImage image,String savename) throws Exception
     {
@@ -298,9 +294,7 @@ public class ImageEditor {
                     image.setRGB(j,i,pixel.getRGB());
                 }
             }
-        String name = savename +".jpg";
-        ImageIO.write(image, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+      saveImage(image, savename);
     }
 
     public static  void CoolFilter(BufferedImage image,String savename) throws Exception
@@ -320,9 +314,7 @@ public class ImageEditor {
                     image.setRGB(j,i,pixel.getRGB());
                 }
             }
-        String name = savename +".jpg";
-        ImageIO.write(image, "jpg", new File(PATH+name));
-        System.out.println("Image saved as " + name);
+      saveImage(image, savename);
     }
 
 
