@@ -98,6 +98,6 @@ public class Main {
     }
     System.out.println("---------Programe Ended---------");
     
-
+    sc.close();
   }
 }
